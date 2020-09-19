@@ -1,0 +1,79 @@
+﻿Version 2.8 - 18th June, 2016
+
+- New: Double click the gadget to open Task Manager.
+- New: Added TDP field and Power consumption bar/graph.
+
+Version 2.7 - 11th August, 2011
+
+- New: Option to change from the default Navy Blue background.
+- New: Support for multiprocessor systems, the gadget will list all cores in the system.
+- New: User defined minimum temperature value when graphs are in temperature mode.
+
+- Fix: Spacing issues when zoom is less than 100% and gadget is on the right.
+
+Version 2.6 - 25th January, 2011
+
+- New: Support for Internet Explorer 9.
+- New: Extra graph options for average CPU load and highest temperature.
+
+- Fix: The peaks of the graphs were still visible if graphs were turned off.
+- Fix: Temperature fields overlapped the core usage percent label.
+- Fix: "Ghost" labels and graphs are created when the gadget is started before Core Temp on Hyper-threading enabled processors.
+
+Version 2.5 - 1st September, 2010
+
+- New: Check for updates button in the Options window.
+- New: Choose which individual bars to display.
+- New: Choose which individual graphs to display.
+- New: Option to display average CPU usage instead of the RAM graph.
+- New: User defined max temperature value when graphs are in temperature mode.
+- New: User defined width of the graph lines, change this value if the graphs are hard to see.
+- New: Option to display the processor speed in GHz instead of MHz.
+
+- Fix: Frequency label overlapping the VID/TjMax label in some cases.
+
+- Update: Much improved resource consumption, memory & CPU utilization reduced.
+- Update: When VID or TjMax are not supported, 'N/A' will be displayed instead of 0.
+- Update: FSB speed in the "Clock" field is rounded to the closest integer value.
+
+Version 2.4 - 11th August, 2010
+
+- New: Allow user to choose RAM bar and text color in addition to the cores.
+- New: Allow user to select a custom color for the text, bars and graphs.
+- New: Allow user to select a color for the text labels.
+- New: An option to turn off automatic updates.
+- New: Processor vendor logos. (Optional)
+
+- Fix: On certain systems the gadget would not display anything but the title.
+- Fix: DPI issues, up to 150% should now work correctly.
+- Fix: The degree symbol ° would not display correctly on some system locals.
+
+- Update: Overhauled the settings window.
+- Update: Changed the gadget's icon in the Gadget Gallery.
+- Update: Touched up the gadget window label placement.
+- Update: Changed the internal structure of the images.
+
+Version 2.3 - 31th July, 2010
+
+- New: Automatic notification of updates.
+
+Version 2.2 - 28st July, 2010
+
+- New: Allow user to hide unwanted text information fields. (cpu, clocks, vid/tjmax, ram).
+
+- Fix: When Core Temp wasn't running, the Ram information field was still visible.
+
+- Update: Renamed the gadget to "Core Temp", since "Core Temp Gadget" string doesn't fit in the gadget gallery.
+
+Version 2.1 - 27st July, 2010
+
+- New: Zoom feature.
+
+- Fix: Temperature graphs assumed maximum temperature is 100, while it may be a different value.
+- Fix: Minor bugs.
+
+- Update: Seperated RAM usage label from the bar on the left to give the gadget a more uniform look.
+
+Version 2.0 - 21st July, 2010
+
+- New: Original release.

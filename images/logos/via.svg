@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   xmlns="http://www.w3.org/2000/svg"
+   version="1.0"
+   width="253"
+   height="116"
+   id="svg2">
+  <g
+     transform="translate(-346.58984,-507.27677)"
+     id="layer1">
+    <g
+       transform="translate(1.5947313,1.1850987)"
+       id="g3176">
+      <path
+         d="M 360.71429,517.00532 L 400,517.00532 L 409.61378,533.65659 L 399.59845,551.00366 L 405.02862,560.409 L 430.06593,517.00532 L 468.88525,517.00532 L 414.65804,610.56832 L 360.71429,517.00532 z"
+         id="path2396"
+         style="fill:#007fc4;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+      <path
+         d="M 390.92904,581.27373 L 395.59088,589.64006 C 395.59088,589.64006 372.37463,606.52025 375.36096,612.27728 C 377.34659,616.10517 399.01026,612.46219 399.01026,612.46219 C 399.01026,612.46219 349.55725,627.29944 346.73486,617.63922 C 343.64583,607.06636 390.92904,581.27373 390.92904,581.27373 z"
+         id="path2398"
+         style="fill:#007fc4;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+      <path
+         d="M 428.55722,604.75978 L 425.39385,610.56832 L 463.66002,610.56832 C 463.66002,610.56832 475.7504,590.01202 475.7504,590.01202 C 475.7504,590.01202 428.55722,604.75978 428.55722,604.75978 z"
+         id="path2400"
+         style="fill:#007fc4;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+      <path
+         d="M 475.02423,610.56832 L 513.41003,610.56832 L 528.08711,585.14671 L 542.87552,610.56832 L 582.85802,610.56832 L 551.84322,557.54686 L 489.41891,585.31434 L 475.02423,610.56832 z"
+         id="path2402"
+         style="fill:#007fc4;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+      <path
+         d="M 479.06485,517.00532 L 518.71333,517.00532 L 484.83737,575.55139 L 499.01536,568.39429 L 528.19249,517.85801 L 542.0534,541.8658 C 542.0534,541.8658 570.52233,524.22406 566.94812,515.10874 C 565.64086,511.77482 545.22984,515.36128 545.22984,515.36128 C 560.55988,510.67222 572.37271,507.15379 590.38689,507.28006 C 594.79002,507.32608 596.40038,508.81832 596.40038,511.82574 C 596.40038,519.73112 556.36438,546.55234 514.54782,566.73896 C 472.73126,586.92558 430.32498,601.98186 430.32498,601.98186 L 479.06485,517.00532 z"
+         id="path2404"
+         style="fill:#007fc4;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+    </g>
+  </g>
+</svg>

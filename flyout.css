@@ -1,0 +1,29 @@
+
+body
+{
+	font-family: Segoe UI;
+	font-size: 12;
+	width: 280px;
+	height: 400px;
+	margin: 8px;
+	padding: 0px;
+}
+.tableCls
+{
+    width: 100%;
+    height: 100%;
+	font-family: Segoe UI;
+	font-size: 12;	
+	position:static;
+	overflow:hidden;
+}
+.download
+{
+	cursor:pointer;
+	color:#0000FF;
+	font-size: 13;
+	font-weight:bold;
+}
+A.download:link {COLOR: #0000FF; TEXT-DECORATION: none}
+A.download:visited {COLOR: #0000FF; TEXT-DECORATION: none}
+A.download:hover {COLOR: #0000FF; TEXT-DECORATION: underline}

@@ -1,0 +1,18 @@
+
+body
+{
+	font-family: Segoe UI;
+	font-size: 12;
+	width: 160px;
+	height: 112px;
+	margin: 0px;
+	padding: 0px;
+}
+.update
+{
+	cursor:pointer;
+	color:#FFD800;
+}
+A.ct:link {COLOR: #FFD800; TEXT-DECORATION: none}
+A.ct:visited {COLOR: #FFD800; TEXT-DECORATION: none}
+A.ct:hover {COLOR: #FFD800; TEXT-DECORATION: underline}
