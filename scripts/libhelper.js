@@ -1,8 +1,8 @@
 /////////////////////////////////////////////////////////////////////////////////////
 //                                                                                 //
-//  Libhelper - .Net ActiveX Object loader by Arthur Liberman © 2010               //
+//  Libhelper - .Net ActiveX Object loader by Arthur Liberman Â© 2010 - 2020        //
 //                                                                                 //
-//  Copyright © 2010 Arthur Liberman. All rights reserved.                         //
+//  Copyright Â© 2010 - 2020 Arthur Liberman. All rights reserved.                  //
 //                                                                                 //
 //  http://www.alcpu.com/CoreTemp                                                  //
 //                                                                                 //
@@ -34,11 +34,11 @@ function RegisterLibrary(regRoot) {
         oShell.RegWrite(clsidRoot + "InprocServer32\\ThreadingModel", "Both", "REG_SZ");        
         oShell.RegWrite(clsidRoot + "InprocServer32\\Class", Classname, "REG_SZ");        
         oShell.RegWrite(clsidRoot + "InprocServer32\\Assembly", LibName + ", Version=1.0.2588.9125, Culture=neutral, PublicKeyToken=null", "REG_SZ");        
-        oShell.RegWrite(clsidRoot + "InprocServer32\\RuntimeVersion", "v2.0.50727", "REG_SZ");        
+        oShell.RegWrite(clsidRoot + "InprocServer32\\RuntimeVersion", "v4.0.30319", "REG_SZ");        
         oShell.RegWrite(clsidRoot + "InprocServer32\\CodeBase", LibPath, "REG_SZ");        
         oShell.RegWrite(clsidRoot + "InprocServer32\\1.0.2588.9125\\Class", Classname, "REG_SZ");        
         oShell.RegWrite(clsidRoot + "InprocServer32\\1.0.2588.9125\\Assembly", LibName + ", Version=1.0.2588.9125, Culture=neutral, PublicKeyToken=null", "REG_SZ");        
-        oShell.RegWrite(clsidRoot + "InprocServer32\\1.0.2588.9125\\RuntimeVersion", "v2.0.50727", "REG_SZ");        
+        oShell.RegWrite(clsidRoot + "InprocServer32\\1.0.2588.9125\\RuntimeVersion", "v4.0.30319", "REG_SZ");        
         oShell.RegWrite(clsidRoot + "InprocServer32\\1.0.2588.9125\\CodeBase", LibPath, "REG_SZ");        
         oShell.RegWrite(clsidRoot + "ProgId\\", Classname, "REG_SZ");        
         oShell.RegWrite(clsidRoot + "ProgId\\Implemented Categories\\{df21d370-2b10-11dd-bd0b-0800200c9a66}\\", "", "REG_SZ");

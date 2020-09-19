@@ -1,4 +1,8 @@
-﻿Version 2.8 - 18th June, 2016
+﻿Version 2.9 - 26th September, 2020
+
+- Update: Upgraded the DLLs to .NET Framework 4.6.1, to support Windows 10 out of the box.
+
+Version 2.8 - 18th June, 2016
 
 - New: Double click the gadget to open Task Manager.
 - New: Added TDP field and Power consumption bar/graph.

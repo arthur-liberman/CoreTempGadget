@@ -1,8 +1,8 @@
 /////////////////////////////////////////////////////////////////////////////////////
 //                                                                                 //
-//  Core Temp Gadget by Arthur Liberman © 2010                                     //
+//  Libhelper - .Net ActiveX Object loader by Arthur Liberman Â© 2010 - 2020        //
 //                                                                                 //
-//  Copyright © 2010 Arthur Liberman.  All rights reserved.                        //
+//  Copyright Â© 2010 - 2020 Arthur Liberman. All rights reserved.                  //
 //                                                                                 //
 //  http://www.alcpu.com/CoreTemp                                                  //
 //                                                                                 //
@@ -26,6 +26,12 @@
 //        int RAMTotal { get; }                                                    //
 //        int RAMUsed { get; }                                                     //
 //        int RAMLoad { get; }                                                     //
+//        bool IsSupportNewInfo { get; }                                           //
+//        bool IsTdpSupported { get; }                                             //
+//        bool IsPowerSupported { get; }                                           //
+//        int GetTdp(int Index);                                                   //
+//        float GetPower(int Index);                                               //
+//        float GetMultipliers(int Index);                                         //
 //  }                                                                              //
 //                                                                                 //
 /////////////////////////////////////////////////////////////////////////////////////
