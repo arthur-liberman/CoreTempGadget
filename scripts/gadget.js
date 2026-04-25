@@ -107,7 +107,7 @@ function createCoreInfoElements() {
             colorOffset = 2;
             break;
         default:
-            colorOffset = Math.max(1, parseInt((colors.length / coreCount)));
+            colorOffset = Math.max(1, parseInt((colors.length / coreCount), 10));
             break;
     }
 
@@ -271,7 +271,7 @@ function refreshDisplay(dataValid) {
 
             offset = 0;
             if (i < coreCount) {
-                temp = parseInt(CoreTemp.GetTemp(i));
+                temp = parseInt(CoreTemp.GetTemp(i), 10);
                 load = CoreTemp.GetLoad(i);
                 if (showTemps) {
                     offset = autoTemps == 1 ? minTemp : 0;
@@ -283,7 +283,7 @@ function refreshDisplay(dataValid) {
 
                 tempLabel.innerHTML = (temp == 0) ? "N/A" : temp + (CoreTemp.Fahrenheit ? "&ordm;F" : "&ordm;C");
                 loadLabel.innerHTML = load + "%";
-                bar.style.pixelWidth = parseInt(load * ratio);
+                bar.style.pixelWidth = parseInt(load * ratio, 10);
             }
             else if (i == coreCount) {
                 tempLabel.innerHTML = "PWR";
@@ -291,7 +291,7 @@ function refreshDisplay(dataValid) {
                 loadLabel.innerHTML = CoreTemp.GetPower(0).toFixed(0) + "W";
                 var pwrRatio = ratio / (CoreTemp.GetTdp(0) / 100);
                 historyArrays[i].unshift(load.toFixed(0));
-                bar.style.pixelWidth = parseInt(load * pwrRatio);
+                bar.style.pixelWidth = parseInt(load * pwrRatio, 10);
             }
             else if (i == coreCount + 1) {
                 tempLabel.innerHTML = "RAM";
@@ -299,7 +299,7 @@ function refreshDisplay(dataValid) {
                 load = CoreTemp.RAMLoad;
                 loadLabel.innerHTML = load + "%";
                 historyArrays[i].unshift(load);
-                bar.style.pixelWidth = parseInt(load * ratio);
+                bar.style.pixelWidth = parseInt(load * ratio, 10);
             }
             //var anim = new animation(bar, parseInt(load), 300);
             //anim.start();
@@ -314,14 +314,14 @@ function refreshDisplay(dataValid) {
     for (var j = 0; j < coreCount; j++) {
         load += CoreTemp.GetLoad(j);
     }
-    load = parseInt(Math.max(0, Math.min(100, (load / coreCount))));
+    load = parseInt(Math.max(0, Math.min(100, (load / coreCount))), 10);
     historyArrays[coreCount + 2].unshift(load);
     drawGraph(coreCount + 2, 0);
 
     temp = -255;
     var newTemp;
     for (var j = 0; j < coreCount; j++) {
-        newTemp = parseInt(CoreTemp.GetTemp(j));
+        newTemp = parseInt(CoreTemp.GetTemp(j), 10);
         if (temp < newTemp) {
             temp = newTemp;
         }
@@ -355,6 +355,7 @@ function drawGraph(index, offset) {
 function buildGUI(Show) {
     var coreCount, coresPerCpu;
     var showTempsOld = showTemps;
+    var i;
     try {
         loadSettings();
         coreCount = CoreTemp.CoreCount * CoreTemp.CPUCount;
@@ -367,12 +368,12 @@ function buildGUI(Show) {
     }
 
     background.src = "images/backgrounds/" + bgName + ".png";
-        createCoreInfoElements();
+    createCoreInfoElements();
     if (!ElementsBuilt) {
     }
 
     setCpuLogo();
-    showTdp &= CoreTemp.IsTdpSupported;
+    showTdp = showTdp && CoreTemp.IsTdpSupported;
     if (showTemps != showTempsOld) {
         for (i = 0; i < coreCount; i++) {
             historyArrays[i] = new Array();
@@ -387,7 +388,7 @@ function buildGUI(Show) {
     tdpInfo.style.color = tdpColor;
 
     var gadgetHeight = 151;
-    var visibility = Show ? "visible" : "hidden"
+    var visibility = Show ? "visible" : "hidden";
     getCoreTemp.style.visibility = Show ? "hidden" : "visible";
     Cores.style.visibility = visibility;
     Graphs.style.visibility = visibility;
@@ -998,7 +999,7 @@ function loadSettings() {
 function animation(bar, value, timeSpan) {
     this.bar = bar;
     this.ratio = (zoomPercent / 100.0) * 0.6;
-    this.numOfSteps = Math.round((parseInt(value * this.ratio) - bar.style.pixelWidth) / this.ratio);
+    this.numOfSteps = Math.round((parseInt(value * this.ratio, 10) - bar.style.pixelWidth) / this.ratio);
     if (1 > this.ratio) {
         this.numOfSteps = Math.round(this.numOfSteps * this.ratio);
     }
@@ -1069,7 +1070,7 @@ animation.prototype.step = function () {
         this.bar.style.pixelWidth += this.stepSize;
     }
     else {
-        this.bar.style.pixelWidth = parseInt(this.targetValue * this.ratio);
+        this.bar.style.pixelWidth = parseInt(this.targetValue * this.ratio, 10);
         this.stop();
     }
 }

@@ -1,7 +1,28 @@
 
-var currentVersion = parseFloat(System.Gadget.version);//, newVersion = 0;
+var currentVersion = System.Gadget.version;
 var updateTimerId = null;
 var xmlVer = null;
+
+function compareVersions(left, right) {
+    var leftParts = left.toString().split(".");
+    var rightParts = right.toString().split(".");
+    var count = Math.max(leftParts.length, rightParts.length);
+    var leftValue, rightValue;
+    for (var i = 0; i < count; i++) {
+        leftValue = parseInt(leftParts[i] || "0", 10);
+        rightValue = parseInt(rightParts[i] || "0", 10);
+        leftValue = isNaN(leftValue) ? 0 : leftValue;
+        rightValue = isNaN(rightValue) ? 0 : rightValue;
+        if (leftValue > rightValue) {
+            return 1;
+        }
+        if (leftValue < rightValue) {
+            return -1;
+        }
+    }
+
+    return 0;
+}
 
 var Updater = new function () {
     var xmlUpdateVersion = 0;
@@ -43,7 +64,7 @@ var Updater = new function () {
     }
 
     this.isUpdateAvailable = function (force) {
-        return (isUpdateEnabled || force == true) && xmlUpdateVersion > currentVersion;
+        return (isUpdateEnabled || force == true) && compareVersions(xmlUpdateVersion, currentVersion) > 0;
     }
 
     this.isNewsAvailable = function (force) {
@@ -68,7 +89,7 @@ var Updater = new function () {
             updateXml = new UpdateXmlWrapper(xml);
             try {
                 xmlUpdateVersion = updateXml.getVersion();
-                if (xmlUpdateVersion <= currentVersion) {
+                if (compareVersions(xmlUpdateVersion, currentVersion) <= 0) {
                     xmlUpdateVersion = 0;
                 }
             }
@@ -91,7 +112,7 @@ var Updater = new function () {
             newsXml = new UpdateXmlWrapper(xml);
             var docType = newsXml.getXmlVersion();
             if (docType >= 1.2 && newsXml.getType() == this.TypeEnum.News) {
-                xmlNewsVersion = parseInt(newsXml.getNotificationId());
+                xmlNewsVersion = parseInt(newsXml.getNotificationId(), 10);
                 if (newsContains()) {
                     xmlNewsVersion = 0;
                 }
@@ -110,7 +131,7 @@ var Updater = new function () {
     }
 
     this.checkIfEnabled = function () {
-        temp = System.Gadget.Settings.read("showUpdates");
+        var temp = System.Gadget.Settings.read("showUpdates");
         isUpdateEnabled = (0 != temp.length) ? temp : true;
 
         temp = System.Gadget.Settings.read("showNews");
@@ -129,7 +150,7 @@ var Updater = new function () {
     this.checkIfEnabled();
 
     function newsContains() {
-        for (i = 0; i < xmlNewsList.length; i++) {
+        for (var i = 0; i < xmlNewsList.length; i++) {
             if (xmlNewsList[i] == xmlNewsVersion) {
                 return true;
             }
@@ -179,7 +200,7 @@ function UpdateXmlWrapper(xml) {
     }
 
     this.getVersion = function () {
-        return parseFloat(xmlContent.getElementsByTagName("version")[0].text);
+        return xmlContent.getElementsByTagName("version")[0].text;
     }
 
     this.getType = function () {
@@ -215,13 +236,13 @@ function UpdateXmlWrapper(xml) {
         var day, month, year;
         if (this.getXmlVersion() >= 1.2) {
             day = xmlDate.attributes.getNamedItem("day").text;
-            month = parseInt(xmlDate.attributes.getNamedItem("month").text) - 1;
+            month = parseInt(xmlDate.attributes.getNamedItem("month").text, 10) - 1;
             year = xmlDate.attributes.getNamedItem("year").text;
         }
         else {
-            var day = parseInt(xmlDate.childNodes[0].text);
-            var month = parseInt(xmlDate.childNodes[1].text) - 1;
-            var year = xmlDate.childNodes[2].text;
+            day = parseInt(xmlDate.childNodes[0].text, 10);
+            month = parseInt(xmlDate.childNodes[1].text, 10) - 1;
+            year = xmlDate.childNodes[2].text;
         }
 
         var sup = "";
@@ -263,7 +284,7 @@ function loadInfo(xml) {
         if (System.Gadget.Flyout.show) {
             var flyoutDoc = System.Gadget.Flyout.document;
             var xmlVer = xml.getXmlVersion();
-            var version = xml.getVersion() > 0 ? xml.getVersion() : "N/A";
+            var version = compareVersions(xml.getVersion(), "0") > 0 ? xml.getVersion() : "N/A";
             var info = flyoutDoc.getElementById("info");
             var notes = flyoutDoc.getElementById("notes");
             var remindMeRow = flyoutDoc.getElementById("remindMeRow");

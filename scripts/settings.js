@@ -1,8 +1,8 @@
 /////////////////////////////////////////////////////////////////////////////////////
 //                                                                                 //
-//  Core Temp Gadget by Arthur Liberman © 2010                                     //
+//  Core Temp Gadget by Arthur Liberman Â© 2010                                     //
 //                                                                                 //
-//  Copyright © 2010 Arthur Liberman.  All rights reserved.                        //
+//  Copyright Â© 2010 Arthur Liberman.  All rights reserved.                        //
 //                                                                                 //
 //  http://www.alcpu.com/CoreTemp                                                  //
 //                                                                                 //
@@ -122,7 +122,7 @@ function showTempsChanged(state) {
 
 function tempsGraphsChanged(state) {
     try {
-        var value = parseInt(state);
+        var value = parseInt(state, 10);
         autoTemps = value;
         switch (value) {
             case 0:
@@ -312,7 +312,7 @@ function coreSelected(index) {
 
 function colorToSelect(color, select, picker) {
     var colorFound = false;
-    for (i = 0; i < select.options.length; i++) {
+    for (var i = 0; i < select.options.length; i++) {
         if (select.options[i].value == color.toUpperCase()) {
             select.selectedIndex = i;
             colorFound = true;
@@ -336,7 +336,8 @@ function loadSettings() {
     var coreCount = CoreTemp.CoreCount * CoreTemp.CPUCount;
     System.Gadget.Settings.write("checkUpdate", false);
 
-    var element = document.getElementById("coreSelect")
+    var element = document.getElementById("coreSelect");
+    var i;
     for (i = 0; i < coreCount; i++) {
         element.options.add(new Option("Core " + i, i, 0, 0));
     }
@@ -705,7 +706,7 @@ function settingsClosing(event) {
                 string += i + ",";
             }
         }
-        string = string.substr(string, string.length - 1);
+        string = string.substr(0, string.length - 1);
         if (string == "") {
             event.cancel = true;
             errorBox.innerHTML = "Please select one or more graphs to be displayed.";
@@ -720,7 +721,7 @@ function settingsClosing(event) {
                 string += i + ",";
             }
         }
-        string = string.substr(string, string.length - 1);
+        string = string.substr(0, string.length - 1);
         if (string == "") {
             string = "-1";
         }
@@ -730,7 +731,7 @@ function settingsClosing(event) {
         for (var i = 0; i < coreColors.length; i++) {
             string += coreColors[i] + ",";
         }
-        string = string.substr(string, string.length - 1);
+        string = string.substr(0, string.length - 1);
         System.Gadget.Settings.write("colors", string);
 
         System.Gadget.Settings.write("setting", setting);
@@ -773,7 +774,7 @@ function getIntFromField(field, defValue) {
         }
     }
     else {
-        return parseInt(field.value);
+        return parseInt(field.value, 10);
     }
 }
 
@@ -806,7 +807,7 @@ function addFacebook() {
 function fillBackgrounds() {
     var backgrounds = searchFiles(System.Gadget.path + "/images/backgrounds", "*.png", false);
 
-    for (i = 0; i < backgrounds.length; i++) {
+    for (var i = 0; i < backgrounds.length; i++) {
         backgrounds[i] = backgrounds[i].substring(0, backgrounds[i].lastIndexOf("."));
         bgSelect.options.add(new Option(backgrounds[i], backgrounds[i], 0, 0));
     }
@@ -815,6 +816,7 @@ function fillBackgrounds() {
 // Source: http://www.codeproject.com/KB/aspnet/FileSearch.aspx
 function searchFiles(path, filter, doRecursive) {
     var fileList = new Array();
+    var i;
     var txtToSearch = new String(filter);
     if (txtToSearch.substring(0, 2) == "*.") {
         txtToSearch = txtToSearch.substring(1, txtToSearch.length);
