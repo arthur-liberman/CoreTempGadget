@@ -591,6 +591,7 @@ function setCpuLogo() {
 function zoom(percent) {
     var core, coreCount;
     var ratio = (percent / 100.0);
+    var backgroundBleed = 0;
     try {
         coreCount = CoreTemp.CoreCount * CoreTemp.CPUCount;
     }
@@ -599,15 +600,21 @@ function zoom(percent) {
         cpuName.innerHTML = err.message;
         debugLog(err.message);
     }
+    for (var i = 0; i < coreCount + 2; i++) {
+        if (barSections[i].style.visibility == "visible") {
+            backgroundBleed++;
+        }
+    }
+    backgroundBleed = backgroundBleed * 0.75;
     resize(getCoreTemp, 144, null, 8, 40, 13, null, ratio);
-    var top = 7;
+    var top = 7 + backgroundBleed;
     resize(gadgetTitle, 152, null, 4, top, 14, null, ratio);
     top += 14;
     if (showCpuLogo) {
         var logoSize = showCpuName ? 32 : 16;
         cpuName.style.paddingLeft = (logoSize + 5) * ratio;
         gadgetTitle.style.paddingLeft = logoSize * ratio;
-        resize(cpuLogo, logoSize, logoSize, 8, 8, null, null, ratio);
+        resize(cpuLogo, logoSize, logoSize, 8, top - 13, null, null, ratio);
     }
     else {
         cpuName.style.paddingLeft = 0;
@@ -685,11 +692,11 @@ function zoom(percent) {
     if (Updater.isUpdateAvailable() || Updater.isNewsAvailable()) {
         top -= 8;
         resize(gadgetVersion, 144, null, 8, top, 13, null, ratio);
-        top += 25;
+        top += 45;
     }
-        
-    resize(background, 160, top, null, null, null, null, ratio);
-    resize(document.body, 160, top, null, null, null, null, ratio);
+
+    resize(background, 160, top + backgroundBleed, null, null, null, null, ratio);
+    resize(document.body, 160, top + backgroundBleed, null, null, null, null, ratio);
 }
 
 function resize(element, width, height, left, top, fontsize, coordsize, zoomRatio) {
