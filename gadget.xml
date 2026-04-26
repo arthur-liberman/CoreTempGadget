@@ -4,7 +4,7 @@
 	<namespace>coretemp</namespace>
 	<version>2.9</version>
 	<author name="Arthur Liberman">
-		<info url="http://www.alcpu.com/CoreTemp/addons.html?utm_source=CTGadget" text="Core Temp Add-Ons" />
+		<info url="https://www.alcpu.com/CoreTemp/addons.html?utm_source=CTGadget" text="Core Temp Add-Ons" />
 		<logo src="images/logos/cpu48.png" />
 	</author>
 	<copyright>ALCPU © 2010 - 2020</copyright>

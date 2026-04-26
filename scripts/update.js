@@ -33,8 +33,8 @@ var Updater = new function () {
     var isUpdateEnabled;
     var isNewsEnabled;
     var oRequest = new XMLHttpRequest();
-    var UPDATE_URL = "http://www.alcpu.com/CoreTemp/AddOns/gadgetver.xml";
-    var NEWS_URL = "http://www.alcpu.com/CoreTemp/AddOns/gadgetnews.xml";
+    var UPDATE_URL = "https://updates.alcpu.com/gadget/gadgetver.xml";
+    var NEWS_URL = "https://updates.alcpu.com/gadget/gadgetnews.xml";
 
     this.TypeEnum = {
         Update: "0",

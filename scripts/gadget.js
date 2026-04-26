@@ -4,7 +4,7 @@
 //                                                                                 //
 //  Copyright © 2010 - 2020 Arthur Liberman. All rights reserved.                  //
 //                                                                                 //
-//  http://www.alcpu.com/CoreTemp                                                  //
+//  https://www.alcpu.com/CoreTemp                                                 //
 //                                                                                 //
 //  Email: arthur_liberman@hotmail.com                                             //   
 //                                                                                 //

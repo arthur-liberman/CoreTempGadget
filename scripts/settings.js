@@ -4,7 +4,7 @@
 //                                                                                 //
 //  Copyright © 2010 Arthur Liberman.  All rights reserved.                        //
 //                                                                                 //
-//  http://www.alcpu.com/CoreTemp                                                  //
+//  https://www.alcpu.com/CoreTemp                                                 //
 //                                                                                 //
 //  Email: arthur_liberman@hotmail.com                                             //
 //                                                                                 //
@@ -780,12 +780,12 @@ function getIntFromField(field, defValue) {
 
 function addFacebook() {
     var oRequest = new XMLHttpRequest();
-    var sURL = "http://www.facebook.com/";
+    var sURL = "https://www.facebook.com/";
     oRequest.onreadystatechange = function () {
         if (oRequest.readyState == 4) {
             if (oRequest.status == 200) {
                 var iframe = document.createElement('iframe');
-                iframe.setAttribute("src", "http://www.facebook.com/plugins/like.php?href=http%3A%2F%2Fwww.facebook.com%2Fpages%2FCoreTemp%2F98414141360&amp;layout=standard&amp;show_faces=false&amp;width=260&amp;action=like&amp;colorscheme=light&amp;height=40");
+                iframe.setAttribute("src", "https://www.facebook.com/plugins/like.php?href=https%3A%2F%2Fwww.facebook.com%2Fpages%2FCoreTemp%2F98414141360&amp;layout=standard&amp;show_faces=false&amp;width=260&amp;action=like&amp;colorscheme=light&amp;height=40");
                 iframe.scrolling = "no";
                 iframe.frameBorder = "0";
                 iframe.style.border = "none";
@@ -813,7 +813,7 @@ function fillBackgrounds() {
     }
 }
 
-// Source: http://www.codeproject.com/KB/aspnet/FileSearch.aspx
+// Source: https://www.codeproject.com/KB/aspnet/FileSearch.aspx
 function searchFiles(path, filter, doRecursive) {
     var fileList = new Array();
     var i;

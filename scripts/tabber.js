@@ -3,9 +3,9 @@
   tabber.js by Patrick Fitzgerald pat@barelyfitz.com
 
   Documentation can be found at the following URL:
-  http://www.barelyfitz.com/projects/tabber/
+  https://www.barelyfitz.com/projects/tabber/
 
-  License (http://www.opensource.org/licenses/mit-license.php)
+  License (https://www.opensource.org/licenses/mit-license.php)
 
   Copyright (c) 2006 Patrick Fitzgerald
 
@@ -489,7 +489,7 @@ function tabberAutomaticOnLoad(tabberArgs)
 
   if (!tabberArgs) { tabberArgs = {}; }
 
-  /* Taken from: http://simon.incutio.com/archive/2004/05/26/addLoadEvent */
+  /* Taken from: https://simon.incutio.com/archive/2004/05/26/addLoadEvent */
 
   oldOnLoad = window.onload;
   if (typeof window.onload != 'function') {
