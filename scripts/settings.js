@@ -787,11 +787,11 @@ function addFacebook() {
                 var iframe = document.createElement('iframe');
                 iframe.setAttribute("src", "http://www.facebook.com/plugins/like.php?href=http%3A%2F%2Fwww.facebook.com%2Fpages%2FCoreTemp%2F98414141360&amp;layout=standard&amp;show_faces=false&amp;width=260&amp;action=like&amp;colorscheme=light&amp;height=40");
                 iframe.scrolling = "no";
-                iframe.frameborder = "0";
+                iframe.frameBorder = "0";
                 iframe.style.border = "none";
                 iframe.style.overflow = "hidden";
-                iframe.style.pixelWidth = "265";
-                iframe.style.pixelHeight = "40";
+                iframe.style.pixelWidth = 265;
+                iframe.style.pixelHeight = 40;
                 iframe.allowTransparency = "true";
                 facebookOffline.innerHTML = iframe.outerHTML;
             }
@@ -824,18 +824,18 @@ function searchFiles(path, filter, doRecursive) {
     txtToSearch = txtToSearch.toLowerCase();
     var enObj = new Enumerator(fSObj.GetFolder(path).Files);
     for (i = 0; !enObj.atEnd(); enObj.moveNext()) {
-        var fileName = new String(enObj.item(i).name);
+        var fileName = new String(enObj.item().name);
         fileName = fileName.toLowerCase();
         if (txtToSearch == fileName || fileName.search(txtToSearch) > -1) {
-            fileList.push(new String(enObj.item(i).name));
+            fileList.push(new String(enObj.item().name));
         }
     }
 
     if (doRecursive) {
-        var enObj = new Enumerator(fSObj.GetFolder(path).SubFolders);
+        enObj = new Enumerator(fSObj.GetFolder(path).SubFolders);
         for (i = 0; !enObj.atEnd(); enObj.moveNext()) {
-            var path = new String(enObj.item(i).path);
-            fileList = fileList.concat(searchFiles(path, filter, true));
+            var subPath = new String(enObj.item().path);
+            fileList = fileList.concat(searchFiles(subPath, filter, true));
         }
     }
 

@@ -1,4 +1,6 @@
-﻿Version 2.9 - 26th September, 2020
+Version 2.9 - 26th September, 2020
+
+- Fix: Corrected legacy layout and parsing quirks while preserving Internet Explorer and Sidebar compatibility.
 
 - Update: Upgraded the DLLs to .NET Framework 4.6.1, to support Windows 10 out of the box.
 
