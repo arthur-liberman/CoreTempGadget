@@ -11,13 +11,22 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v6
 
       - name: Build gadget archive
         run: python3 .github/scripts/package-gadget.py
 
       - name: Upload gadget package
-        uses: actions/upload-artifact@v3
+        if: ${{ github.server_url == 'https://github.com' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: CoreTempGadget
+          path: dist/CoreTempGadget*.gadget
+          if-no-files-found: error
+
+      - name: Upload gadget package
+        if: ${{ github.server_url != 'https://github.com' }}
+        uses: christopherHX/gitea-upload-artifact@v4
         with:
           name: CoreTempGadget
           path: dist/CoreTempGadget*.gadget
