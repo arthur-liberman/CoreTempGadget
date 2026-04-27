@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from pathlib import Path
 from typing import Dict, Optional, Set, Tuple
 from urllib.error import HTTPError
@@ -65,16 +66,70 @@ def current_tag() -> str:
     raise SystemExit("Unable to determine tag name")
 
 
+def version_from_tag(tag: str) -> str:
+    match = re.search(r"\d+(?:\.\d+)+", tag)
+    if match:
+        return match.group(0)
+    return tag.lstrip("vV")
+
+
+def version_history_entry(version: str) -> Optional[str]:
+    history_path = Path("Version history.txt")
+    if not history_path.exists():
+        return None
+
+    version_header = re.compile(r"^Version\s+(.+?)\s+-\s+.+$")
+    lines = history_path.read_text(encoding="utf-8").splitlines()
+    start = None
+    end = len(lines)
+
+    for index, line in enumerate(lines):
+        match = version_header.match(line)
+        if not match:
+            continue
+        if start is None and match.group(1) == version:
+            start = index
+            continue
+        if start is not None:
+            end = index
+            break
+
+    if start is None:
+        return None
+
+    return "\n".join(lines[start:end]).strip()
+
+
+def release_body(tag: str) -> str:
+    history_entry = version_history_entry(version_from_tag(tag))
+    if history_entry:
+        return history_entry
+    return ""
+
+
 def release_by_tag(base_url: str, repo: str, tag: str, token: str) -> dict:
     encoded_tag = quote(tag, safe="")
     return json_request("GET", f"{base_url}/repos/{repo}/releases/tags/{encoded_tag}", token)
 
 
-def create_or_get_release(base_url: str, repo: str, tag: str, token: str) -> dict:
+def update_release_body(base_url: str, repo: str, release: dict, body: str, token: str) -> dict:
+    if release.get("body") == body:
+        return release
+
+    release_id = release["id"]
+    return json_request(
+        "PATCH",
+        f"{base_url}/repos/{repo}/releases/{release_id}",
+        token,
+        payload={"body": body},
+    )
+
+
+def create_or_get_release(base_url: str, repo: str, tag: str, body: str, token: str) -> dict:
     payload = {
         "tag_name": tag,
-        "name": tag,
-        "body": f"Core Temp Gadget {tag}",
+        "name": f"Core Temp Gadget {tag}",
+        "body": body,
         "draft": False,
         "prerelease": False,
     }
@@ -90,7 +145,8 @@ def create_or_get_release(base_url: str, repo: str, tag: str, token: str) -> dic
         return json.loads(body.decode("utf-8"))
     if status in {409, 422}:
         print(f"Release {tag} already exists; updating asset")
-        return release_by_tag(base_url, repo, tag, token)
+        release = release_by_tag(base_url, repo, tag, token)
+        return update_release_body(base_url, repo, release, payload["body"], token)
 
     message = body.decode("utf-8", errors="replace")
     raise SystemExit(f"POST {base_url}/repos/{repo}/releases failed with {status}: {message}")
@@ -162,7 +218,8 @@ def main() -> None:
 
     base_url = api_url()
     tag = current_tag()
-    release = create_or_get_release(base_url, repo, tag, token)
+    body = release_body(tag)
+    release = create_or_get_release(base_url, repo, tag, body, token)
     delete_existing_asset(base_url, repo, release, artifacts[0].name, token)
     upload_asset(base_url, repo, release, artifacts[0], token)
 
