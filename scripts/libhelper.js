@@ -1,8 +1,8 @@
 /////////////////////////////////////////////////////////////////////////////////////
 //                                                                                 //
-//  Libhelper - .Net ActiveX Object loader by Arthur Liberman © 2010 - 2020        //
+//  Libhelper - .Net ActiveX Object loader by Arthur Liberman © 2010 - 2026        //
 //                                                                                 //
-//  Copyright © 2010 - 2020 Arthur Liberman. All rights reserved.                  //
+//  Copyright © 2010 - 2026 Arthur Liberman. All rights reserved.                  //
 //                                                                                 //
 //  https://www.alcpu.com/CoreTemp                                                 //
 //                                                                                 //

@@ -1,8 +1,8 @@
 /////////////////////////////////////////////////////////////////////////////////////
 //                                                                                 //
-//  Core Temp Gadget by Arthur Liberman © 2010                                     //
+//  Core Temp Gadget by Arthur Liberman © 2010 - 2026                              //
 //                                                                                 //
-//  Copyright © 2010 Arthur Liberman.  All rights reserved.                        //
+//  Copyright © 2010 - 2026 Arthur Liberman. All rights reserved.                  //
 //                                                                                 //
 //  https://www.alcpu.com/CoreTemp                                                 //
 //                                                                                 //

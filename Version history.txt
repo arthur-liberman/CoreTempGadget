@@ -1,4 +1,4 @@
-Version 2.9 - 26th September, 2020
+Version 2.9 - 27th April, 2026
 
 - Fix: Corrected legacy layout and parsing quirks while preserving Internet Explorer and Sidebar compatibility.
 - Fix: Extended the background for tall layouts based on the number of visible bars.
