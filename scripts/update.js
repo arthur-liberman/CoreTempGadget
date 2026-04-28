@@ -82,16 +82,26 @@ var Updater = new function () {
     }
 
     this.checkForUpdate = function (force) {
+        debugLog("checkForUpdate force=" + force);
+        debugLog("checkForUpdate enabled=" + isUpdateEnabled);
+        debugLog("checkForUpdate path=" + System.Gadget.path);
+        debugLog("checkForUpdate currentVersion=" + currentVersion);
+
         if (!isUpdateEnabled && force != true) {
+            debugLog("checkForUpdate skipped");
             return false;
         }
 
         var xml = getXmlFile(UPDATE_URL);
+        debugLog("checkForUpdate xmlNull=" + (xml == null));
         if (xml != null) {
             updateXml = new UpdateXmlWrapper(xml);
             try {
                 xmlUpdateVersion = updateXml.getVersion();
-                if (compareVersions(xmlUpdateVersion, currentVersion) <= 0) {
+                debugLog("checkForUpdate xmlUpdateVersion=" + xmlUpdateVersion);
+                var compareResult = compareVersions(xmlUpdateVersion, currentVersion);
+                debugLog("checkForUpdate compare=" + compareResult);
+                if (compareResult <= 0) {
                     xmlUpdateVersion = 0;
                 }
             }
@@ -101,6 +111,7 @@ var Updater = new function () {
             }
         }
 
+        debugLog("checkForUpdate result=" + (xmlUpdateVersion != 0));
         return xmlUpdateVersion != 0;
     }
 
@@ -163,18 +174,65 @@ var Updater = new function () {
 
     function getXmlFile(sURL) {
         var xml = null;
-        oRequest.open("GET", sURL, false);
+        var requestUrl = getNoCacheUrl(sURL);
+        debugLog("getXmlFile url=" + requestUrl);
+        oRequest.open("GET", requestUrl, false);
         oRequest.timeout = 5000;
         oRequest.ontimeout = function () { debugLog("Core Temp Gadget: Time out occurred while downloading " + sURL); }
         oRequest.setRequestHeader("User-Agent", navigator.userAgent);
         oRequest.setRequestHeader("Cache-Control", "no-cache");
+        oRequest.setRequestHeader("Pragma", "no-cache");
+        oRequest.setRequestHeader("If-Modified-Since", "Sat, 1 Jan 2000 00:00:00 GMT");
         oRequest.send(null);
+        debugLog("getXmlFile readyState=" + oRequest.readyState + " status=" + oRequest.status);
+        debugLog("getXmlFile responseXMLNull=" + (oRequest.responseXML == null));
+        debugLog("getXmlFile responseTextPrefix=" + oRequest.responseText.substring(0, 120));
         if (oRequest.readyState == 4 && oRequest.status == 200) {
-            xml = oRequest.responseXML;
+            xml = getGadgetNode(oRequest.responseXML);
+            debugLog("getXmlFile responseXmlGadgetNull=" + (xml == null));
+            if (xml == null) {
+                xml = getGadgetNode(parseXmlText(oRequest.responseText));
+                debugLog("getXmlFile responseTextGadgetNull=" + (xml == null));
+            }
+        }
+
+        return xml;
+    }
+
+    function getNoCacheUrl(sURL) {
+        return sURL + (sURL.indexOf("?") >= 0 ? "&" : "?") + "t=" + new Date().getTime();
+    }
+
+    function getGadgetNode(xml) {
+        if (xml != null) {
             xml = xml.getElementsByTagName("gadget");
             if (xml.length > 0) {
-                xml = xml[0];
+                return xml[0];
             }
+        }
+
+        return null;
+    }
+
+    function parseXmlText(text) {
+        var xml = null;
+
+        try {
+            if (text != null && text.length > 0 && text.charCodeAt(0) == 65279) {
+                text = text.substring(1);
+            }
+
+            xml = new ActiveXObject("Microsoft.XMLDOM");
+            xml.async = false;
+            xml.loadXML(text);
+            if (xml.parseError.errorCode != 0) {
+                debugLog(xml.parseError.reason);
+                xml = null;
+            }
+        }
+        catch (err) {
+            xml = null;
+            debugLog(err.message);
         }
 
         return xml;

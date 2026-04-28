@@ -114,7 +114,7 @@ function debugLog(str, resetContent) {
 
 function initDebug() {
     try {
-        var debugLogFile = fSObj.OpenTextFile(System.Gadget.path + "\\debug.txt", 8);
+        var debugLogFile = fSObj.OpenTextFile(System.Gadget.path + "\\debug.txt", 8, true);
         debugLogFile.Close();
         debugOn = true;
     }

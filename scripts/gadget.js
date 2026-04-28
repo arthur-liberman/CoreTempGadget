@@ -51,6 +51,8 @@ var colors = ["#FFD800", "#B6FF00", "#4CFF00", "#00FF21", "#00FF90", "#00FFFF", 
 
 function onLoad() {
     // initDebug();
+    debugLog("onLoad path=" + System.Gadget.path, true);
+    debugLog("onLoad version=" + System.Gadget.version);
 }
 
 function openTaskMan() {
