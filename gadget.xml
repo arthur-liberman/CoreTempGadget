@@ -4,11 +4,11 @@
 	<namespace>coretemp</namespace>
 	<version>2.9</version>
 	<author name="Arthur Liberman">
-		<info url="https://www.alcpu.com/CoreTemp/addons.html?utm_source=CTGadget" text="Core Temp Add-Ons" />
+		<info url="https://www.alcpu.com/CoreTemp/addons.html" text="Core Temp Add-Ons" />
 		<logo src="images/logos/cpu48.png" />
 	</author>
 	<copyright>ALCPU © 2010 - 2026</copyright>
-	<description>Core Temp Windows Sidebar Gadget. Requires the last version of "Core Temp" to work. Monitor the status of your processor and memory. This gadget displays processor information such as processor brand and model, temperature, load per core, frequency and VID. It also displays the main memory utilization in megabytes and it percent. All of the readings are also show on a graph.</description>
+	<description>Core Temp Windows Sidebar Gadget. Requires the latest version of "Core Temp" to work. Monitor the status of your processor and memory. This gadget displays processor information such as processor brand and model, temperature, load per core, frequency and VID. It also displays main memory utilization in megabytes and percent. All readings can also be shown on a graph.</description>
   <icons>
     <icon height="64" width="64" src="images/logos/cpu64.png" />
   </icons>

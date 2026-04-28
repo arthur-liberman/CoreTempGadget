@@ -1,0 +1,8 @@
+Core Temp Gadget uses GPL-3.0-or-later for project source code, with
+repository-specific exceptions for bundled ALCPU runtime DLLs and trademarked
+assets.
+
+See `License.txt` for the canonical project license summary and exceptions.
+See `COPYING` for the full GNU GPL version 3 text.
+See `COPYING.LESSER` for the full GNU LGPL version 3 text used by LGPL-covered
+third-party code.

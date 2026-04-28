@@ -40,6 +40,8 @@ This is not a modern browser application. It depends on Windows Sidebar Gadget A
 - `scripts/jscolor/jscolor.js`: Third-party jscolor 1.3.1 color picker by Jan Odvarko, used by settings color inputs.
 - `scripts/jscolor/hs.png`, `hv.png`, `cross.gif`, `arrow.gif`: Image resources used by the jscolor picker.
 - `CoreTempReader.dll`: Binary COM/.NET bridge loaded through `scripts/libhelper.js` to read Core Temp telemetry.
+- `GetCoreTempInfoNET.dll`: Bundled ALCPU .NET runtime DLL.
+- `SystemInfo.dll`: Bundled ALCPU .NET runtime DLL.
 - `images/backgrounds/*.png`: Selectable gadget background images. Verified examples include `Navy Blue.png` and `Carbon Fiber.png`.
 - `images/bar.png` and `images/barback.png`: Load bar foreground and background images.
 - `images/logos/cpu*.png`: Default CPU logo PNGs at multiple sizes.
@@ -48,7 +50,11 @@ This is not a modern browser application. It depends on Windows Sidebar Gadget A
 - `images/logos/amd.svg`: AMD vector logo source asset.
 - `images/logos/via.svg`: VIA vector logo source asset.
 - `images/fbLikeOff.png`, `images/fbLikeOn.png`: About/settings panel social images.
-- `License.txt`: End-user license agreement for Core Temp Gadget.
+- `License.txt`: Project license summary for GPL-covered source, bundled ALCPU runtime DLL exceptions, and trademarked assets.
+- `COPYING`: Full GNU GPL version 3 license text.
+- `COPYING.LESSER`: Full GNU LGPL version 3 license text for LGPL-covered third-party code.
+- `SECURITY.md`: Security policy and legacy full-trust gadget risk notes.
+- `THIRD_PARTY_NOTICES.md`: Third-party library, binary, and trademark notices.
 - `Version history.txt`: Release history from version 2.0 through 2.9.
 
 ### Data And Event Flow

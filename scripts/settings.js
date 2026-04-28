@@ -2,7 +2,7 @@
 //                                                                                 //
 //  Core Temp Gadget by Arthur Liberman © 2010 - 2026                              //
 //                                                                                 //
-//  Copyright © 2010 - 2026 Arthur Liberman. All rights reserved.                  //
+//  Copyright © 2010 - 2026 Arthur Liberman. GPL-3.0-or-later; see License.txt.    //
 //                                                                                 //
 //  https://www.alcpu.com/CoreTemp                                                 //
 //                                                                                 //
@@ -813,28 +813,26 @@ function fillBackgrounds() {
     }
 }
 
-// Source: https://www.codeproject.com/KB/aspnet/FileSearch.aspx
 function searchFiles(path, filter, doRecursive) {
     var fileList = new Array();
-    var i;
-    var txtToSearch = new String(filter);
-    if (txtToSearch.substring(0, 2) == "*.") {
-        txtToSearch = txtToSearch.substring(1, txtToSearch.length);
+    var searchText = new String(filter).toLowerCase();
+
+    if (searchText.substring(0, 2) == "*.") {
+        searchText = searchText.substring(1, searchText.length);
     }
-    txtToSearch = txtToSearch.toLowerCase();
-    var enObj = new Enumerator(fSObj.GetFolder(path).Files);
-    for (i = 0; !enObj.atEnd(); enObj.moveNext()) {
-        var fileName = new String(enObj.item().name);
-        fileName = fileName.toLowerCase();
-        if (txtToSearch == fileName || fileName.search(txtToSearch) > -1) {
-            fileList.push(new String(enObj.item().name));
+
+    var files = new Enumerator(fSObj.GetFolder(path).Files);
+    for (; !files.atEnd(); files.moveNext()) {
+        var fileName = new String(files.item().name);
+        if (fileName.toLowerCase().search(searchText) > -1) {
+            fileList.push(fileName);
         }
     }
 
     if (doRecursive) {
-        enObj = new Enumerator(fSObj.GetFolder(path).SubFolders);
-        for (i = 0; !enObj.atEnd(); enObj.moveNext()) {
-            var subPath = new String(enObj.item().path);
+        var folders = new Enumerator(fSObj.GetFolder(path).SubFolders);
+        for (; !folders.atEnd(); folders.moveNext()) {
+            var subPath = new String(folders.item().path);
             fileList = fileList.concat(searchFiles(subPath, filter, true));
         }
     }

@@ -73,6 +73,7 @@ Open that `.gadget` file with your Sidebar/Gadget host.
 - `.github/scripts/package-gadget.py` builds the `.gadget` archive.
 - `.github/scripts/publish-release.py` creates or updates a GitHub/Gitea release asset.
 - `docs/PRD.md` documents architecture, behavior, limitations, and modernization ideas.
+- `SECURITY.md` documents the supported security posture for this legacy full-trust gadget.
 
 ### Development Environment
 
@@ -95,7 +96,8 @@ The package script:
 
 - Reads the version from `gadget.xml`.
 - Creates `dist/CoreTempGadget<version>.gadget`.
-- Excludes `.git`, `.github`, `.gitea`, `docs`, `dist`, and `.gitignore`.
+- Packages only the runtime files needed by the gadget, plus the license and
+  notice files that should ship with releases.
 - Stores paths in ZIP format, because `.gadget` files are ZIP archives with a different extension.
 
 ### CI
@@ -104,13 +106,17 @@ The package script:
 
 `Release Gadget` runs for pushed tags. It builds the package, creates or finds the release for the tag, removes an existing asset with the same name, and uploads the new `.gadget` file.
 
+The workflows support GitHub and Gitea-style runners. Self-hosted Gitea users
+should review the configured artifact upload action and release API behavior
+before enabling release automation.
+
 ### Release Checklist
 
 1. Update `<version>` in `gadget.xml`.
-2. Update `Version history.txt`.
+2. Update `Version history.txt` with an entry for the same version.
 3. Build locally with `python .github/scripts/package-gadget.py`.
 4. Test the package in a Windows Sidebar-compatible environment.
-5. Push a tag matching the release version.
+5. Push a tag matching the gadget version, such as `v2.9` for `<version>2.9</version>`.
 6. Confirm the release workflow uploaded one `.gadget` asset.
 
 ### Contribution Guidelines
@@ -122,7 +128,7 @@ The package script:
 - Keep user settings names stable unless a migration is intentionally added.
 - Test startup, shutdown, settings save/apply, docking/undocking, flyout updates, Task Manager launch, and Core Temp unavailable states.
 - Do not commit generated `dist/` artifacts unless a release process explicitly requires them.
-- Treat `CoreTempReader.dll` and COM registration behavior as part of the runtime contract.
+- Treat the bundled ALCPU runtime DLLs and COM registration behavior as part of the runtime contract.
 
 ### Known Legacy Constraints
 
@@ -132,5 +138,17 @@ The package script:
 - Update/news checks use HTTPS and synchronous requests.
 - Graphs use VML, not Canvas or SVG.
 - Layout uses fixed pixels and IE-specific properties.
+
+### License
+
+Most project source files are licensed under `GPL-3.0-or-later`. `LICENSE`
+points to the canonical project license summary in `License.txt`, and the full
+GPL text is included in `COPYING`. The bundled ALCPU runtime DLLs, CPU vendor
+logo assets, Facebook assets, and third-party libraries have separate terms.
+See `License.txt` and `THIRD_PARTY_NOTICES.md` before redistributing modified
+packages.
+
+This project was relicensed for open-source distribution in the public release
+history. Earlier history may contain the previous proprietary EULA.
 
 See `docs/PRD.md` for deeper architecture notes and possible modernization directions.

@@ -1,4 +1,6 @@
 
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 var currentVersion = System.Gadget.version;
 var updateTimerId = null;
 var xmlVer = null;

@@ -370,3 +370,9 @@ MigrationBackup/
 .ionide/
 
 # End of https://www.toptal.com/developers/gitignore/api/visualstudio,visualstudiocode
+
+# Core Temp Gadget build output and local secrets
+dist/
+*.gadget
+.env
+.env.*
