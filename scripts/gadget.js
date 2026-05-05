@@ -816,11 +816,15 @@ function zoom(percent) {
         }
     }
     if (coreCount > 0) {
-        barSections[coreCount].childNodes[0].cells[0].width = barSections[coreCount - 1].childNodes[0].cells[0].scrollWidth;
         var maxCoreWidth = 0;
+        var cell;
         for (var i = 0; i < coreCount + 2; i++) {
-            if (maxCoreWidth < barSections[i].childNodes[0].cells[0].scrollWidth) {
-                maxCoreWidth = barSections[i].childNodes[0].cells[0].scrollWidth;
+            cell = barSections[i].childNodes[0].cells[0];
+            /* Clear previously forced width so shrink-zoom can recompute natural text width. */
+            cell.width = "";
+            cell.style.width = "";
+            if (maxCoreWidth < cell.scrollWidth) {
+                maxCoreWidth = cell.scrollWidth;
             }
         }
         for (var i = 0; i < coreCount + 2; i++) {
