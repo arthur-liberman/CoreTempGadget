@@ -9,8 +9,28 @@
 	<style>v\:* { behavior: url(#default#VML); position:absolute; }</style>
 </head>
 <body onload="onLoad();" onunload="FreeLibrary();" ondblclick="openTaskMan()" >
-    <g:background id="background" src="images/backgrounds/Navy Blue.png" style="top:0px; left:0px; width:160px; height:112px; z-index:0; background-attachment:fixed;  " />
-	
+    <g:background id="background" src="images/backgrounds/Black.png" style="top:0px; left:0px; width:160px; height:112px; z-index:0; visibility:hidden; background-attachment:fixed;  " />
+    <!-- Navy fill (faceted look): multi-stop gradient + corner wedges; hidden when theme is Black / PNG -->
+    <v:rect id="bgFacetFill" style="position:absolute; top:0px; left:0px; width:160px; height:112px; z-index:0; visibility:hidden;" filled="true" stroked="false" fillcolor="#355a7d">
+        <v:fill id="bgFacetFillGradient" type="gradient" angle="90" color="#001016" color2="#0c2537" />
+    </v:rect>
+    <v:shape id="bgFacetTop" style="position:absolute; top:0px; left:0px; width:160px; height:112px; z-index:0; visibility:hidden;" coordorigin="0 0" coordsize="160 112"
+        path="m 0,0 l 160,0 l 160,56 l 0,56 x e" filled="true" stroked="false" fillcolor="#ffffff">
+        <v:fill id="bgFacetTopFill" opacity="0.1" />
+    </v:shape>
+    <v:shape id="bgFacetLeft" style="position:absolute; top:0px; left:0px; width:160px; height:56; z-index:0; visibility:hidden;" coordorigin="0 0" coordsize="160 112"
+        path="m 0,0 l 28,0 l 38,112 l 0,112 x e" filled="true" stroked="false" fillcolor="#ffffff">
+        <v:fill id="bgFacetLeftFill" opacity="0.1" />
+    </v:shape>
+    <v:shape id="bgFacetRight" style="position:absolute; top:0px; left:0px; width:160px; height:112px; z-index:0; visibility:hidden;" coordorigin="0 0" coordsize="160 112"
+        path="m 160,0 l 130,0 l 120,112 l 160,112 x e" filled="true" stroked="false" fillcolor="#ffffff">
+        <v:fill id="bgFacetRightFill" opacity="0.1" />
+    </v:shape>
+    <!-- Stroke layer (Navy: stroke only; Black: fill + stroke) -->
+    <v:rect id="bgPaintVml" style="position:absolute; top:0px; left:0px; width:160px; height:112px; z-index:0; visibility:visible;" filled="true" stroked="true" fillcolor="#000000" strokecolor="#6a8cad" strokeweight="2px">
+        <v:fill id="bgPaintVmlFill" type="gradient" color="#3d6288" color2="#0c1822" angle="90" />
+    </v:rect>
+
     <img id="cpuLogo" src="images/logos/cpu32.png" style="position:absolute;top:8px;left:8px; width:32px; height:32px"/>
 	<div id="gadgetTitle" style="position:absolute;font-size:14px; top:6px;  left:4px; width:152px; text-align:center; color:White; font-weight:bold; padding-left:32px; "> - Core Temp - </div>
 	<div id="cpuName" style="position:absolute;font-size:12px; top:23px; left:4px; height:16px; width:152px; text-align:center; color:#7CCDFF; overflow:hidden; padding-left:32px; "></div>

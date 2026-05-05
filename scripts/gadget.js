@@ -336,6 +336,157 @@ function makeRange(value, min, max) {
     return Math.max(min, Math.min(max, value));
 }
 
+var FACETED_FILL_LAYER_IDS =
+    ["bgFacetFill", "bgFacetTop", "bgFacetLeft", "bgFacetRight"];
+
+var FACETED_BACKGROUND_THEMES = {
+    "Navy Blue": {
+        strokeColor: "#6a8cad",
+        baseFillColor: "#355a7d",
+        gradientColorTop: "#001016",
+        gradientColorBottom: "#0c2537",
+        topFacetColor: "#ffffff",
+        topFacetOpacity: "0.10",
+        sideFacetColor: "#ffffff",
+        sideFacetOpacity: "0.10"
+    },
+    "Carbon": {
+        strokeColor: "#666666",
+        baseFillColor: "#151515",
+        gradientColorTop: "#2f2f2f",
+        gradientColorBottom: "#0b0b0b",
+        topFacetColor: "#9a9a9a",
+        topFacetOpacity: "0.12",
+        sideFacetColor: "#808080",
+        sideFacetOpacity: "0.12"
+    }
+};
+
+function isProgrammaticBackground(name) {
+    var paint = document.getElementById("bgPaintVml");
+    var fill = document.getElementById("bgPaintVmlFill");
+    return !paint || !fill || FACETED_BACKGROUND_THEMES[name] != undefined || name == "Black";
+}
+
+function setFacetedFillLayersVisible(visible) {
+    var i, el;
+    for (i = 0; i < FACETED_FILL_LAYER_IDS.length; i++) {
+        el = document.getElementById(FACETED_FILL_LAYER_IDS[i]);
+        if (el) {
+            el.style.visibility = visible ? "visible" : "hidden";
+        }
+    }
+}
+
+function applyFacetedTheme(theme) {
+    var paint = document.getElementById("bgPaintVml");
+    var fill = document.getElementById("bgPaintVmlFill");
+    var bgFill = document.getElementById("bgFacetFill");
+    var bgGradient = document.getElementById("bgFacetFillGradient");
+    var topFacet = document.getElementById("bgFacetTop");
+    var topFacetFill = document.getElementById("bgFacetTopFill");
+    var leftFacet = document.getElementById("bgFacetLeft");
+    var leftFacetFill = document.getElementById("bgFacetLeftFill");
+    var rightFacet = document.getElementById("bgFacetRight");
+    var rightFacetFill = document.getElementById("bgFacetRightFill");
+
+    setFacetedFillLayersVisible(true);
+    paint.setAttribute("filled", "f");
+    paint.strokecolor = theme.strokeColor;
+
+    if (bgFill) {
+        bgFill.fillcolor = theme.baseFillColor;
+    }
+    if (bgGradient) {
+        bgGradient.type = "gradient";
+        bgGradient.color = theme.gradientColorTop;
+        bgGradient.color2 = theme.gradientColorBottom;
+        bgGradient.angle = 90;
+    }
+    if (topFacet) {
+        topFacet.fillcolor = theme.topFacetColor;
+    }
+    if (topFacetFill) {
+        topFacetFill.opacity = theme.topFacetOpacity;
+    }
+    if (leftFacet) {
+        leftFacet.fillcolor = theme.sideFacetColor;
+    }
+    if (leftFacetFill) {
+        leftFacetFill.opacity = theme.sideFacetOpacity;
+    }
+    if (rightFacet) {
+        rightFacet.fillcolor = theme.sideFacetColor;
+    }
+    if (rightFacetFill) {
+        rightFacetFill.opacity = theme.sideFacetOpacity;
+    }
+}
+
+function applyGadgetBackground() {
+    var paint = document.getElementById("bgPaintVml");
+    var fill = document.getElementById("bgPaintVmlFill");
+    if (!paint || !fill) {
+        background.style.visibility = "visible";
+        background.src = "images/backgrounds/" + bgName + ".png";
+        return;
+    }
+    if (isProgrammaticBackground(bgName)) {
+        background.style.visibility = "hidden";
+        paint.style.visibility = "visible";
+        var ratio = (zoomPercent / 100.0);
+        paint.strokeweight = (2 * ratio) + "px";
+        if (FACETED_BACKGROUND_THEMES[bgName] != undefined) {
+            applyFacetedTheme(FACETED_BACKGROUND_THEMES[bgName]);
+        }
+        else {
+            setFacetedFillLayersVisible(false);
+            paint.setAttribute("filled", "t");
+            paint.strokecolor = "#444444";
+            fill.type = "solid";
+            fill.color = "#000000";
+        }
+    } else {
+        setFacetedFillLayersVisible(false);
+        background.style.visibility = "visible";
+        background.src = "images/backgrounds/" + bgName + ".png";
+        paint.style.visibility = "hidden";
+    }
+}
+
+function resizeGadgetChrome(width, height, left, top, zoomRatio) {
+    resize(background, width, height, left, top, null, null, zoomRatio);
+    var paint = document.getElementById("bgPaintVml");
+    if (paint) {
+        resize(paint, width - 1 / zoomRatio, height - 1 / zoomRatio, left, top, null, null, zoomRatio);
+    }
+    var i, el;
+    for (i = 0; i < FACETED_FILL_LAYER_IDS.length; i++) {
+        el = document.getElementById(FACETED_FILL_LAYER_IDS[i]);
+        if (el) {
+            resize(el, width, height, left, top, null, null, zoomRatio);
+        }
+    }
+}
+
+function setGadgetChromePixelHeight(pixelHeight, zoomRatio) {
+    if (background) {
+        background.style.pixelHeight = pixelHeight;
+    }
+    var h = pixelHeight - 2 * zoomRatio;
+    var i, el;
+    for (i = 0; i < FACETED_FILL_LAYER_IDS.length; i++) {
+        el = document.getElementById(FACETED_FILL_LAYER_IDS[i]);
+        if (el) {
+            el.style.pixelHeight = h;
+        }
+    }
+    var paint = document.getElementById("bgPaintVml");
+    if (paint) {
+        paint.style.pixelHeight = h;
+    }
+}
+
 function drawGraph(index, offset) {
     var graph = graphs[index];
     if (graph) {
@@ -369,7 +520,7 @@ function buildGUI(Show) {
         coreCount = coresPerCpu = 0;
     }
 
-    background.src = "images/backgrounds/" + bgName + ".png";
+    applyGadgetBackground();
     createCoreInfoElements();
     if (!ElementsBuilt) {
     }
@@ -491,7 +642,7 @@ function buildGUI(Show) {
         tdpInfo.style.visibility = showTdp ? "visible" : "hidden";
         if (!Show) {
             var ratio = (zoomPercent / 100.0);
-            background.style.pixelHeight = gadgetHeight * ratio;
+            setGadgetChromePixelHeight(gadgetHeight * ratio, ratio);
             document.body.style.pixelHeight = gadgetHeight * ratio;
             resize(cpuName, 152, 16, 4, 23, 12, null, ratio);
             cpuName.style.visibility = "visible";
@@ -602,12 +753,14 @@ function zoom(percent) {
         cpuName.innerHTML = err.message;
         debugLog(err.message);
     }
-    for (var i = 0; i < coreCount + 2; i++) {
-        if (barSections[i].style.visibility == "visible") {
-            backgroundBleed++;
+    if (!isProgrammaticBackground(bgName)) {
+        for (var i = 0; i < coreCount + 2; i++) {
+            if (barSections[i].style.visibility == "visible") {
+                backgroundBleed++;
+            }
         }
+        backgroundBleed = backgroundBleed * 0.75;
     }
-    backgroundBleed = backgroundBleed * 0.75;
     resize(getCoreTemp, 144, null, 8, 40, 13, null, ratio);
     var top = 7 + backgroundBleed;
     resize(gadgetTitle, 152, null, 4, top, 14, null, ratio);
@@ -697,7 +850,7 @@ function zoom(percent) {
         top += 45;
     }
 
-    resize(background, 160, top + backgroundBleed, null, null, null, null, ratio);
+    resizeGadgetChrome(160, top + backgroundBleed, null, null, ratio);
     resize(document.body, 160, top + backgroundBleed, null, null, null, null, ratio);
 }
 
@@ -782,7 +935,7 @@ document.onreadystatechange = function () {
 
 var firstDockStateChange = true;
 function dockStateChanged() {
-    background.src = "images/backgrounds/" + bgName + ".png";
+    applyGadgetBackground();
     if (firstDockStateChange) {
         firstDockStateChange = false;
         return;

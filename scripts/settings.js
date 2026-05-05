@@ -805,11 +805,22 @@ function addFacebook() {
 }
 
 function fillBackgrounds() {
-    var backgrounds = searchFiles(System.Gadget.path + "/images/backgrounds", "*.png", false);
+    var builtIn = ["Navy Blue", "Carbon", "Black"];
+    var seen = {};
+    var i;
+    for (i = 0; i < builtIn.length; i++) {
+        seen[builtIn[i].toLowerCase()] = true;
+        bgSelect.options.add(new Option(builtIn[i], builtIn[i], 0, 0));
+    }
 
-    for (var i = 0; i < backgrounds.length; i++) {
-        backgrounds[i] = backgrounds[i].substring(0, backgrounds[i].lastIndexOf("."));
-        bgSelect.options.add(new Option(backgrounds[i], backgrounds[i], 0, 0));
+    var backgrounds = searchFiles(System.Gadget.path + "/images/backgrounds", "*.png", false);
+    for (i = 0; i < backgrounds.length; i++) {
+        var name = backgrounds[i].substring(0, backgrounds[i].lastIndexOf("."));
+        var lower = name.toLowerCase();
+        if (seen[lower]) {
+            continue;
+        }
+        bgSelect.options.add(new Option(name, name, 0, 0));
     }
 }
 

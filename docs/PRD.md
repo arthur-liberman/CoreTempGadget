@@ -42,7 +42,7 @@ This is not a modern browser application. It depends on Windows Sidebar Gadget A
 - `CoreTempReader.dll`: Binary COM/.NET bridge loaded through `scripts/libhelper.js` to read Core Temp telemetry.
 - `GetCoreTempInfoNET.dll`: Bundled ALCPU .NET runtime DLL.
 - `SystemInfo.dll`: Bundled ALCPU .NET runtime DLL.
-- `images/backgrounds/*.png`: Selectable gadget background images. Verified examples include `Navy Blue.png` and `Carbon Fiber.png`.
+- `images/backgrounds/*.png`: Selectable gadget background images. Verified examples include `Navy Blue.png` and `Carbon.png`.
 - `images/bar.png` and `images/barback.png`: Load bar foreground and background images.
 - `images/logos/cpu*.png`: Default CPU logo PNGs at multiple sizes.
 - `images/logos/intel*.png`, `amd*.png`, `via*.png`: Vendor logo PNGs at multiple sizes.
